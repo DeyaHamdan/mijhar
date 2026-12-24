@@ -1,0 +1,660 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.2.0
+  description: Mjhar API — Jordan's smart opportunity discovery platform for students
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+  - name: users
+  - name: items
+  - name: newsletter
+
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  # ─── Users ───────────────────────────────────────────────────────────────────
+
+  /users:
+    post:
+      operationId: createUser
+      tags: [users]
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateUserBody"
+      responses:
+        "201":
+          description: User created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "409":
+          description: Email already exists
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /users/count:
+    get:
+      operationId: getUserCount
+      tags: [users]
+      summary: Total registered user count
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CountResponse"
+
+  # ─── Newsletter ───────────────────────────────────────────────────────────────
+
+  /newsletter/subscribe:
+    post:
+      operationId: subscribeNewsletter
+      tags: [newsletter]
+      summary: Subscribe to the Mjhar Jordan Tech Brief
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NewsletterSubscribeBody"
+      responses:
+        "201":
+          description: Subscribed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NewsletterSubscriber"
+        "409":
+          description: Already subscribed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /newsletter/count:
+    get:
+      operationId: getNewsletterCount
+      tags: [newsletter]
+      summary: Total newsletter subscriber count
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CountResponse"
+
+  # ─── Items ────────────────────────────────────────────────────────────────────
+
+  /items:
+    get:
+      operationId: listItems
+      tags: [items]
+      summary: List opportunities with filtering and search
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+            enum: [news, competition, conference, hackathon, internship, ai_tool, grant, scholarship, learning]
+        - name: locationType
+          in: query
+          schema:
+            type: string
+            enum: [jordan, online, mena, global]
+        - name: jordanRelevance
+          in: query
+          schema:
+            type: string
+            enum: [high, medium, low]
+        - name: availableForJordanians
+          in: query
+          schema:
+            type: boolean
+        - name: suitableFor
+          in: query
+          schema:
+            type: string
+            enum: [university_students, beginners, advanced]
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [draft, published, expired]
+            default: published
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 50
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ItemsListResponse"
+
+    post:
+      operationId: createItem
+      tags: [items]
+      summary: Create a new opportunity (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateItemBody"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Item"
+
+  /items/closing-soon:
+    get:
+      operationId: getClosingSoonItems
+      tags: [items]
+      summary: Opportunities with deadlines in the next 14 days
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 6
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ItemsListResponse"
+
+  /items/recommended:
+    get:
+      operationId: getRecommendedItems
+      tags: [items]
+      summary: Recommended opportunities based on audience and location preferences
+      parameters:
+        - name: suitableFor
+          in: query
+          schema:
+            type: string
+            enum: [university_students, beginners, advanced]
+        - name: locationType
+          in: query
+          schema:
+            type: string
+            enum: [jordan, online, mena, global]
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 6
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ItemsListResponse"
+
+  /items/summary:
+    get:
+      operationId: getItemsSummary
+      tags: [items]
+      summary: Item counts grouped by category and location
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ItemsSummary"
+
+  /items/featured:
+    get:
+      operationId: getFeaturedItems
+      tags: [items]
+      summary: Featured items for the Mjhar Jordan Tech Brief newsletter
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FeaturedItems"
+
+  /items/{id}:
+    get:
+      operationId: getItem
+      tags: [items]
+      summary: Get a single opportunity by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Item"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+    patch:
+      operationId: updateItem
+      tags: [items]
+      summary: Update an opportunity (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateItemBody"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Item"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+    delete:
+      operationId: deleteItem
+      tags: [items]
+      summary: Delete an opportunity (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+components:
+  schemas:
+
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required: [status]
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required: [error]
+
+    SuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+      required: [success]
+
+    CountResponse:
+      type: object
+      properties:
+        count:
+          type: integer
+      required: [count]
+
+    # ── Users ──────────────────────────────────────────────────────────────────
+
+    CreateUserBody:
+      type: object
+      properties:
+        fullName:
+          type: string
+        email:
+          type: string
+          format: email
+        university:
+          type: string
+        fieldOfInterest:
+          type: string
+        experienceLevel:
+          type: string
+          enum: [beginner, intermediate, advanced]
+        interests:
+          type: array
+          items:
+            type: string
+      required: [fullName, email, university, fieldOfInterest, experienceLevel, interests]
+
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        fullName:
+          type: string
+        email:
+          type: string
+        university:
+          type: string
+        fieldOfInterest:
+          type: string
+        experienceLevel:
+          type: string
+        interests:
+          type: array
+          items:
+            type: string
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, fullName, email, university, fieldOfInterest, experienceLevel, interests, createdAt]
+
+    # ── Newsletter ─────────────────────────────────────────────────────────────
+
+    NewsletterSubscribeBody:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        name:
+          type: string
+          nullable: true
+      required: [email]
+
+    NewsletterSubscriber:
+      type: object
+      properties:
+        id:
+          type: integer
+        email:
+          type: string
+        name:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, email, createdAt]
+
+    # ── Items ──────────────────────────────────────────────────────────────────
+
+    CreateItemBody:
+      type: object
+      properties:
+        title:
+          type: string
+        category:
+          type: string
+          enum: [news, competition, conference, hackathon, internship, ai_tool, grant, scholarship, learning]
+        summary:
+          type: string
+        organizer:
+          type: string
+          nullable: true
+        deadline:
+          type: string
+          nullable: true
+        suitableFor:
+          type: string
+        eligibility:
+          type: string
+          nullable: true
+        tags:
+          type: array
+          items:
+            type: string
+          nullable: true
+        sourceLink:
+          type: string
+        whyItMatters:
+          type: string
+        locationType:
+          type: string
+          enum: [jordan, online, mena, global]
+        city:
+          type: string
+          nullable: true
+        availableForJordanians:
+          type: boolean
+          default: true
+        jordanRelevance:
+          type: string
+          enum: [high, medium, low]
+          default: high
+        status:
+          type: string
+          enum: [draft, published, expired]
+          default: published
+        verified:
+          type: boolean
+          default: false
+      required: [title, category, summary, suitableFor, sourceLink, whyItMatters, locationType, availableForJordanians, jordanRelevance]
+
+    UpdateItemBody:
+      type: object
+      properties:
+        title:
+          type: string
+        category:
+          type: string
+          enum: [news, competition, conference, hackathon, internship, ai_tool, grant, scholarship, learning]
+        summary:
+          type: string
+        organizer:
+          type: string
+          nullable: true
+        deadline:
+          type: string
+          nullable: true
+        suitableFor:
+          type: string
+        eligibility:
+          type: string
+          nullable: true
+        tags:
+          type: array
+          items:
+            type: string
+          nullable: true
+        sourceLink:
+          type: string
+        whyItMatters:
+          type: string
+        locationType:
+          type: string
+          enum: [jordan, online, mena, global]
+        city:
+          type: string
+          nullable: true
+        availableForJordanians:
+          type: boolean
+        jordanRelevance:
+          type: string
+          enum: [high, medium, low]
+        status:
+          type: string
+          enum: [draft, published, expired]
+        verified:
+          type: boolean
+
+    Item:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        category:
+          type: string
+        summary:
+          type: string
+        organizer:
+          type: string
+          nullable: true
+        deadline:
+          type: string
+          nullable: true
+        suitableFor:
+          type: string
+        eligibility:
+          type: string
+          nullable: true
+        tags:
+          type: array
+          items:
+            type: string
+          nullable: true
+        sourceLink:
+          type: string
+        whyItMatters:
+          type: string
+        locationType:
+          type: string
+        city:
+          type: string
+          nullable: true
+        availableForJordanians:
+          type: boolean
+        jordanRelevance:
+          type: string
+        status:
+          type: string
+        verified:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, title, category, summary, suitableFor, sourceLink, whyItMatters, locationType, availableForJordanians, jordanRelevance, status, verified, createdAt]
+
+    ItemsListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Item"
+        total:
+          type: integer
+      required: [items, total]
+
+    CategoryCount:
+      type: object
+      properties:
+        category:
+          type: string
+        count:
+          type: integer
+      required: [category, count]
+
+    LocationCount:
+      type: object
+      properties:
+        locationType:
+          type: string
+        count:
+          type: integer
+      required: [locationType, count]
+
+    ItemsSummary:
+      type: object
+      properties:
+        categories:
+          type: array
+          items:
+            $ref: "#/components/schemas/CategoryCount"
+        locations:
+          type: array
+          items:
+            $ref: "#/components/schemas/LocationCount"
+        total:
+          type: integer
+      required: [categories, locations, total]
+
+    FeaturedItems:
+      type: object
+      properties:
+        topJordanOpportunity:
+          $ref: "#/components/schemas/Item"
+          nullable: true
+        topOnlineOpportunity:
+          $ref: "#/components/schemas/Item"
+          nullable: true
+        topCompetitionOrHackathon:
+          $ref: "#/components/schemas/Item"
+          nullable: true
+        aiToolOfDay:
+          $ref: "#/components/schemas/Item"
+          nullable: true
+        skillOfDay:
+          type: string
+        deadlineReminders:
+          type: array
+          items:
+            $ref: "#/components/schemas/Item"
+      required: [topJordanOpportunity, topOnlineOpportunity, topCompetitionOrHackathon, aiToolOfDay, skillOfDay, deadlineReminders]

@@ -1,0 +1,72 @@
+Update Mjhar to focus specifically on opportunities relevant to Jordanian students and tech enthusiasts.
+
+The platform should prioritize:
+1. Opportunities located in Jordan.
+2. Online opportunities that Jordanians can apply to.
+3. Regional opportunities for Arab or MENA students.
+4. Global tech opportunities that are clearly accessible to Jordanians.
+5. Tech news only if it has practical value for students in Jordan.
+
+Make the following changes:
+
+1. Update the landing page copy:
+- Make it clear that Mjhar is a Jordan-focused tech opportunities radar.
+- Use this English positioning:
+"Mjhar helps students in Jordan discover tech opportunities, competitions, conferences, internships, scholarships, AI tools, and learning resources they can actually benefit from."
+- Use this Arabic positioning:
+"مجهر يساعد طلبة الأردن والمهتمين بالتقنية على اكتشاف الفرص والمسابقات والمؤتمرات والتدريبات والأدوات التي يمكنهم الاستفادة منها فعليًا."
+
+2. Update the dashboard:
+Add filters for:
+- Jordan
+- Online
+- MENA
+- Global open to Jordanians
+- University students
+- Beginners
+- Advanced
+
+3. Update item cards:
+Each card should show:
+- Location: Jordan / Online / MENA / Global
+- Available for Jordanians: Yes / No
+- Jordan Relevance: High / Medium / Low
+- City if applicable
+- Deadline
+- Suitable for
+- Why it matters for students in Jordan
+
+4. Update the admin form:
+Add fields:
+- Location type: Jordan, Online, MENA, Global
+- City
+- Available for Jordanians: Yes/No
+- Jordan relevance: High, Medium, Low
+- Eligibility
+- Source link
+- Deadline
+- Why it matters for students in Jordan
+
+5. Update the seeded sample data:
+Replace generic sample items with Jordan-relevant examples, such as:
+- Jordanian university hackathon
+- AI workshop in Amman
+- Online global coding competition open to Jordanians
+- MENA startup competition
+- Internship opportunity for Jordanian students
+- Scholarship available for Jordanian applicants
+- Free AI tool useful for university students in Jordan
+
+6. Update newsletter preview:
+The daily brief should be called:
+"Mjhar Jordan Tech Brief"
+And should include:
+- Top Jordan opportunity
+- Top online opportunity open to Jordanians
+- Top competition or hackathon
+- AI tool of the day
+- Skill of the day
+- Deadline reminder
+
+7. Keep the design elegant, bilingual, and premium.
+Make the platform feel focused, local, and useful, not generic.

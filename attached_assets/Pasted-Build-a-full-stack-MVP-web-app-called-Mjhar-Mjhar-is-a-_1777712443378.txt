@@ -1,0 +1,71 @@
+Build a full-stack MVP web app called "Mjhar".
+
+Mjhar is a smart media platform for students and tech enthusiasts. It collects and presents daily technology news, conferences, competitions, hackathons, internships, grants, AI tools, and learning opportunities.
+
+The MVP should include:
+
+1. Landing page:
+- Modern Arabic/English-friendly design.
+- Brand name: Mjhar.
+- Tagline: "From news to opportunity."
+- Arabic tagline: "من الخبر إلى الفرصة."
+- Hero section explaining that Mjhar helps students discover tech news, opportunities, competitions, conferences, and tools.
+- Call-to-action button: "Join the Daily Brief".
+
+2. Signup page:
+Create a form with:
+- Full name
+- Email
+- University or organization
+- Field of interest
+- Experience level: Beginner, Intermediate, Advanced
+- Checkboxes for interests:
+  AI, Programming, Cybersecurity, Startups, Engineering, Hackathons, Conferences, Scholarships, Internships, AI Tools
+Save submitted users in a database.
+
+3. Dashboard page:
+Show sample cards for:
+- Tech news
+- Competition
+- Conference
+- Hackathon
+- Internship
+- AI tool
+Each card should include:
+- Title
+- Category
+- Short summary
+- Deadline if available
+- Who it is suitable for
+- Source/apply link button
+- "Why it matters for students" section
+
+4. Admin page:
+Create a simple admin form to add new items manually:
+- Title
+- Category
+- Summary
+- Deadline
+- Suitable for
+- Source link
+- Why it matters
+Save items in the database and display them on the dashboard.
+
+5. Email preview page:
+Create a page that generates a sample daily email newsletter layout:
+- Greeting
+- Top 3 tech news
+- Top 3 opportunities
+- AI tool of the day
+- Skill of the day
+- Footer: "Mjhar — From news to opportunity"
+
+Technical requirements:
+- Use a clean modern UI.
+- Use responsive design.
+- Use cards, filters, and search.
+- Use a simple database supported by Replit.
+- Keep the code organized.
+- Add clear comments.
+- Make the app ready to publish on Replit.
+- Do not integrate real paid APIs yet. Use mock data and database entries.
